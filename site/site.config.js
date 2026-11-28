@@ -6,9 +6,9 @@
     roleTitle: "Independent Systems & Automation Engineer",
     email: "frans@rztech.web.id",
     apiAuditEndpoint: "/api/audit",
-    bookingUrl: "https://cal.com/your-handle/zap-audit", // PLACEHOLDER: optional call link
+    bookingUrl: "",
     githubUrl: "https://github.com/samesaja",
-    redditHandle: "u/your-reddit-handle", // PLACEHOLDER: update before deploy
+    redditHandle: "",
     foundingClientSlotsOpen: 2,
     pricing: {
       starter: {

@@ -281,11 +281,15 @@
           }
         });
       }
-      if (config.bookingUrl) {
-        els.bookingLinks.forEach((link) => {
-          link.href = config.bookingUrl;
-        });
-      }
+      const trimmedBookingUrl = typeof config.bookingUrl === "string" ? config.bookingUrl.trim() : "";
+      els.bookingLinks.forEach((link) => {
+        if (trimmedBookingUrl) {
+          link.href = trimmedBookingUrl;
+          link.style.display = "";
+        } else {
+          link.style.display = "none";
+        }
+      });
       if (els.foundingBanner && config.foundingClientSlotsOpen > 0) {
         const starterF = config.pricing?.starter?.foundingUsd ?? 175;
         const fullF = config.pricing?.fullOps?.foundingUsd ?? 420;
