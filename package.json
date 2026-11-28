@@ -1,0 +1,16 @@
+{
+  "name": "geek-it-migrate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-downtime Zapier/Make to self-hosted n8n ROI calculator and Resend audit intake service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

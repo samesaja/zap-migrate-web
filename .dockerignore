@@ -1,0 +1,8 @@
+node_modules/
+.git/
+playbook/
+client-stack/
+.env
+.env.*
+README.md
+.DS_Store

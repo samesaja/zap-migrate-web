@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frans · Zero-Downtime Zapier &amp; Make to Self-Hosted n8n Migration</title>
+  <meta name="description" content="Cut recurring Zapier or Make automation bills by 70 to 90 percent with a hardened, zero-downtime migration to self-hosted n8n on your own VPS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="6" rx="1"></rect>
+            <rect x="3" y="14" width="18" height="6" rx="1"></rect>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            <line x1="7" y1="17" x2="7.01" y2="17"></line>
+          </svg>
+        </span>
+        <span id="brandText">Frans · Automation Infra</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#calculator">ROI Calculator</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#audit" class="btn btn-primary btn-sm">Free 5-Min Audit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          Independent Systems &amp; Automation Engineering
+        </div>
+        <h1>Cut your Zapier or Make bill by 70 to 90% with a zero-downtime migration to self-hosted n8n.</h1>
+        <p class="hero-lead">
+          You keep 100% ownership of the VPS, database, and API keys. I provision the hardened stack, rebuild your workflows with parallel shadow verification, and hand over a clean production setup in days.
+        </p>
+        <div class="hero-actions">
+          <a href="#audit" class="btn btn-primary">Request Free 5-Min Zap Audit</a>
+          <a href="#calculator" class="btn btn-secondary">Calculate Your Savings</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <svg class="trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <div>
+              <strong>Your VPS, Zero Lock-in</strong>
+              <span>Deployed on your Hetzner or DigitalOcean account with your own LLM API keys.</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div>
+              <strong>Parallel-Run Validation</strong>
+              <span>Every migrated workflow is tested side by side before pausing your old Zaps.</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <div>
+              <strong>Production Ops Standard</strong>
+              <span>Docker Compose, PostgreSQL 16, Caddy auto-TLS, daily backups, and failure alerts.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section">
+      <div class="container">
+        <p class="section-label">Free Utility</p>
+        <h2 class="section-title">Zapier &amp; Make vs. Self-Hosted n8n ROI Calculator</h2>
+        <p class="section-subtitle">
+          Estimate how much per-task and AI multiplier billing costs you each year compared to flat VPS hosting plus direct API calls.
+        </p>
+
+        <div class="calc-grid">
+          <div class="panel">
+            <div class="segmented" role="tablist" aria-label="Current automation platform">
+              <button type="button" id="tabZapier" class="segmented-btn is-active">Zapier</button>
+              <button type="button" id="tabMake" class="segmented-btn">Make.com</button>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="runsRange">Workflow runs per month</label>
+                <input type="number" id="runsNumber" class="number-input" min="0" max="500000" step="100" value="10000" />
+              </div>
+              <input type="range" id="runsRange" min="0" max="50000" step="500" value="10000" />
+              <div class="control-hint">Total times your automations trigger each month.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="stepsRange">Standard action steps per run</label>
+                <input type="number" id="stepsNumber" class="number-input" min="1" max="50" step="1" value="5" />
+              </div>
+              <input type="range" id="stepsRange" min="1" max="20" step="1" value="5" />
+              <div class="control-hint">Triggers are excluded in Zapier, included in Make credits.</div>
+            </div>
+
+            <div class="two-col-inputs control-group">
+              <div>
+                <div class="control-head">
+                  <label for="aiStepsNumber">AI steps per run</label>
+                </div>
+                <input type="number" id="aiStepsNumber" class="number-input" style="width: 100%;" min="0" max="20" step="1" value="1" />
+              </div>
+              <div id="aiMultiplierGroup">
+                <div class="control-head">
+                  <label for="aiMultiplierSelect">Zapier AI multiplier</label>
+                </div>
+                <select id="aiMultiplierSelect" class="select-input">
+                  <option value="1">1x (Standard model)</option>
+                  <option value="3" selected>3x (Advanced model)</option>
+                  <option value="5">5x (Premium model)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col-inputs control-group">
+              <div>
+                <div class="control-head">
+                  <label for="hostingSelect">Target n8n hosting</label>
+                </div>
+                <select id="hostingSelect" class="select-input">
+                  <option value="small_vps" selected>Hetzner / DO VPS ($6/mo)</option>
+                  <option value="dedicated_ops">Dedicated Ops + Backups ($15/mo)</option>
+                  <option value="n8n_cloud">n8n Cloud Starter ($24/mo)</option>
+                </select>
+              </div>
+              <div>
+                <div class="control-head">
+                  <label for="actualBillInput">Actual bill override ($/mo)</label>
+                </div>
+                <input type="number" id="actualBillInput" class="number-input" style="width: 100%;" min="0" step="1" placeholder="Optional" />
+              </div>
+            </div>
+            <div class="control-hint">Leave bill override empty to use published platform tier curves, or enter your exact monthly invoice.</div>
+          </div>
+
+          <div class="panel">
+            <div class="kpi-grid">
+              <div class="kpi-card is-positive" id="kpiMonthlySavingsCard">
+                <div class="kpi-label">Monthly Savings</div>
+                <div class="kpi-value tabular" id="kpiMonthlySavings">$0/mo</div>
+                <div class="kpi-sub tabular" id="kpiMonthlySavingsSub">0% lower spend</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Annual Savings</div>
+                <div class="kpi-value tabular" id="kpiAnnualSavings">$0/yr</div>
+                <div class="kpi-sub" id="kpiAnnualSavingsSub">Recurring operational savings</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Starter Payback</div>
+                <div class="kpi-value tabular" id="kpiPayback">N/A</div>
+                <div class="kpi-sub" id="kpiPaybackSub">Break-even timeline</div>
+              </div>
+            </div>
+
+            <div class="bar-compare">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span id="barCurrentLabel">Zapier estimated spend</span>
+                  <span class="mono tabular" id="barCurrentCost">$0/mo</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill-current" id="barCurrentFill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Self-hosted n8n + direct AI API</span>
+                  <span class="mono tabular" id="barN8nCost">$6/mo</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill-n8n" id="barN8nFill" style="width: 5%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Cost Component</th>
+                  <th class="num">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td id="ledgerUnitsLabel">Estimated monthly Zapier tasks</td>
+                  <td class="num" id="ledgerUnitsVal">0 tasks/mo</td>
+                </tr>
+                <tr>
+                  <td>Current platform cost (monthly / annual)</td>
+                  <td class="num"><span id="ledgerCurrentMo">$0/mo</span> / <span id="ledgerCurrentYr">$0/yr</span></td>
+                </tr>
+                <tr>
+                  <td>n8n VPS hosting baseline</td>
+                  <td class="num" id="ledgerN8nHosting">$6/mo</td>
+                </tr>
+                <tr>
+                  <td>Estimated direct LLM API pass-through</td>
+                  <td class="num" id="ledgerAiApi">$0/mo</td>
+                </tr>
+                <tr>
+                  <td>Total n8n operating cost (monthly / annual)</td>
+                  <td class="num"><span id="ledgerN8nMo">$6/mo</span> / <span id="ledgerN8nYr">$72/yr</span></td>
+                </tr>
+                <tr>
+                  <td>Payback period (Starter $290 / Full Ops $690)</td>
+                  <td class="num"><span id="ledgerStarterPayback">N/A</span> / <span id="ledgerFullPayback">N/A</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="status-banner" id="lowUsageBanner">
+              At this volume, staying on your current plan is cheaper than maintaining a dedicated server. Migration makes sense once monthly bills cross $40 to $50/mo or when you need custom loops and data ownership.
+            </div>
+
+            <p class="model-footnote">
+              Model assumptions: Zapier tasks are interpolated across published 2025/2026 Professional/Team monthly tiers with AI step multipliers (1x/3x/5x). Make credits include trigger plus action modules. Direct LLM API pass-through assumes ~$0.0008 per call using your own key (e.g. GPT-4o-mini or DeepSeek class).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <p class="section-label">Delivery Process</p>
+        <h2 class="section-title">How a zero-downtime migration works</h2>
+        <p class="section-subtitle">
+          No blind rip-and-replace. Your existing workflows keep running until every migrated path is verified in parallel.
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>5-Minute Zap Audit</h3>
+            <p>We review your highest-cost Zaps or Scenarios, identify heavy loops or AI multipliers, and confirm which apps have native n8n nodes or need HTTP requests.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Hardened VPS Setup</h3>
+            <p>Provision Docker Compose, PostgreSQL 16, Caddy automatic HTTPS, execution pruning, and automated daily backups on your own VPS.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Parallel Shadow Run</h3>
+            <p>Rebuild each workflow in n8n and test with real webhook payloads alongside Zapier or Make so output parity is verified before switching traffic.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Cutover &amp; Handover</h3>
+            <p>Point production webhooks to n8n, pause old Zaps without deleting them as an instant safety rollback, and hand over runbooks plus failure alerts.</p>
+          </div>
+        </div>
+
+        <div class="arch-box">
+          <pre class="arch-diagram">Internet (HTTPS :443)
+  │
+  ▼
+[ Caddy 2 ] ── Auto TLS + Security Headers
+  │ (isolated Docker bridge network)
+  ▼
+[ n8n:stable ] ── Webhook URL + Pruned Executions
+  │
+  ├──▶ [ PostgreSQL 16 ] (internal only, zero public ports)
+  ├──▶ [ backup.sh ] (daily pg_dump + volume archive)
+  └──▶ [ healthcheck.sh ] (uptime + disk alerts to Slack/Discord)</pre>
+          <div>
+            <h3 style="margin: 0 0 10px 0; font-size: 15px;">Production Handover Checklist</h3>
+            <ul class="spec-list">
+              <li>PostgreSQL 16 and n8n stay isolated on an internal Docker network with zero exposed database ports.</li>
+              <li>Automated log rotation and 7-day execution pruning keep small $6/mo disks from filling up.</li>
+              <li><code>N8N_ENCRYPTION_KEY</code> and database dump procedures are documented in your handover sheet.</li>
+              <li>Legacy Zaps remain paused for 14 days so you always have a one-click fallback.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <p class="section-label">Fixed-Price Scope</p>
+        <h2 class="section-title">Transparent packages, no hourly surprises</h2>
+        <p class="section-subtitle">
+          Pay once for the migration, own the server forever. Add ongoing ops support only if your team prefers hands-off server maintenance.
+        </p>
+
+        <div class="founding-notice" id="foundingBanner">
+          Founding Client Offer: 2 discounted slots open ($175 Starter / $420 Full Ops) in exchange for an anonymized before-and-after savings case study.
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="price-tag">Tier 1</span>
+              <h3>Starter Migration</h3>
+              <div class="price-amount tabular">$290 <span class="price-period">one-time</span></div>
+              <div class="price-founding tabular">Founding Client slot: $175</div>
+              <ul class="price-list">
+                <li>Hardened n8n + Postgres + Caddy setup on your VPS</li>
+                <li>Daily database backup and healthcheck scripts</li>
+                <li>Migration of up to 5 workflows</li>
+                <li>Parallel verification before Zapier cutover</li>
+                <li>14-day bug-fix warranty and handover doc</li>
+              </ul>
+            </div>
+            <a href="#audit" class="btn btn-secondary">Start with Free Audit</a>
+          </div>
+
+          <div class="price-card is-featured">
+            <div>
+              <span class="price-tag">Tier 2 · Most Common</span>
+              <h3>Full Ops Migration</h3>
+              <div class="price-amount tabular">$690 <span class="price-period">one-time</span></div>
+              <div class="price-founding tabular">Founding Client slot: $420</div>
+              <ul class="price-list">
+                <li>Everything in Starter Migration</li>
+                <li>Migration of up to 15 workflows</li>
+                <li>Custom HTTP Request / Webhook replacements for niche apps</li>
+                <li>Direct OpenAI / Anthropic / DeepSeek API key wiring</li>
+                <li>Workflow failure alerts to Slack, Discord, or Email</li>
+                <li>30-day post-cutover warranty</li>
+              </ul>
+            </div>
+            <a href="#audit" class="btn btn-primary">Request Full Ops Audit</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="price-tag">Optional Add-on</span>
+              <h3>Quiet Ops Retainer</h3>
+              <div class="price-amount tabular">$129 <span class="price-period">/month</span></div>
+              <div class="price-founding">Cancel anytime, zero lock-in</div>
+              <ul class="price-list">
+                <li>Monthly tested n8n version upgrades and security patches</li>
+                <li>Backup restore checks and disk monitoring</li>
+                <li>Up to 3 hours/month for workflow tweaks or new nodes</li>
+                <li>Priority Slack/Email troubleshooting if an API changes</li>
+              </ul>
+            </div>
+            <a href="#audit" class="btn btn-secondary">Ask About Retainer</a>
+          </div>
+        </div>
+
+        <div class="rails-bar">
+          <strong>Accepted payment rails:</strong>
+          <div class="rails-pills" id="railsList">
+            <span class="rail-pill">Wise (USD / EUR / GBP)</span>
+            <span class="rail-pill">Bitwage</span>
+            <span class="rail-pill">PayPal</span>
+            <span class="rail-pill">Crypto (USDC / USDT)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit" class="section">
+      <div class="container">
+        <p class="section-label">Start Here</p>
+        <h2 class="section-title">Free 5-Minute Zap Audit</h2>
+        <p class="section-subtitle">
+          Copy your pre-filled brief below and send it by email, or book a quick 15-minute screen-share. You get an honest feasibility check even if staying on Zapier is smarter for your stack.
+        </p>
+
+        <div class="audit-box">
+          <form id="auditForm" class="audit-form" novalidate>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="auditName">Your Name</label>
+                <input type="text" id="auditName" class="text-input" placeholder="Alex Rivera" maxlength="120" />
+              </div>
+              <div class="form-field">
+                <label for="auditEmail">Work Email <span style="color: var(--semantic-warn-ink);">*</span></label>
+                <input type="email" id="auditEmail" class="text-input" placeholder="alex@company.com" required maxlength="180" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="auditCompany">Company / Website (optional)</label>
+                <input type="text" id="auditCompany" class="text-input" placeholder="acmeops.com" maxlength="160" />
+              </div>
+              <div class="form-field">
+                <label for="auditRail">Preferred Payment Rail (if we proceed)</label>
+                <select id="auditRail" class="select-input">
+                  <option value="Decide later">Decide later</option>
+                  <option value="Wise (USD / EUR / GBP)">Wise (USD / EUR / GBP)</option>
+                  <option value="Bitwage">Bitwage</option>
+                  <option value="PayPal">PayPal</option>
+                  <option value="Crypto (USDC / USDT)">Crypto (USDC / USDT)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="auditWorkflows">Top 2 or 3 workflows and apps to review</label>
+              <textarea id="auditWorkflows" class="text-area" rows="4" maxlength="3000" placeholder="Example: Typeform -> OpenAI enrichment -> HubSpot -> Slack (runs ~10k/mo). Also Shopify order sync to Google Sheets."></textarea>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="auditWebsiteFax">Leave blank</label>
+              <input type="text" id="auditWebsiteFax" name="companyFax" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="audit-submit-row">
+              <button type="submit" id="submitAuditBtn" class="btn btn-primary">Send Free Audit Request</button>
+              <span class="control-hint" style="margin: 0;">Confirmation sent from <span class="mono">frans@rztech.web.id</span></span>
+            </div>
+
+            <div id="auditSubmitStatus" class="submit-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="audit-actions">
+            <div>
+              <label for="auditBriefText" class="section-label" style="display: block; margin-bottom: 6px;">Live Calculator Snapshot</label>
+              <textarea id="auditBriefText" class="audit-textarea" readonly></textarea>
+            </div>
+            <div>
+              <h3 style="margin: 0 0 8px 0; font-size: 15px;">What happens next</h3>
+              <ul class="spec-list">
+                <li>I review your task breakdown and check node compatibility within 24 hours.</li>
+                <li>You get a fixed-price migration quote and exact break-even estimate by email.</li>
+                <li>Zero obligation. If a Zap relies on an app better kept on Zapier, I will tell you upfront.</li>
+              </ul>
+            </div>
+            <div class="audit-action-buttons">
+              <button type="button" id="copyAuditBtn" class="btn btn-secondary">Copy Snapshot Brief</button>
+              <a href="mailto:frans@rztech.web.id" id="emailAuditBtn" class="btn btn-secondary">Open in Email Client</a>
+              <a href="https://cal.com/your-handle/zap-audit" data-config-booking="true" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Book 15-Min Audit Call</a>
+              <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <p class="section-label">Honest Engineering Answers</p>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>When should we NOT migrate to self-hosted n8n?</h3>
+            <p>If your Zapier bill is under $40/mo, or if your team depends heavily on obscure enterprise apps that lack webhooks and public REST APIs, staying on Zapier is usually cheaper in engineering time.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What if an app we use is not built into n8n?</h3>
+            <p>Most SaaS tools support webhooks or REST APIs. During the audit, I verify every app first. When a native node does not exist, I wire an authenticated HTTP Request node or keep just that single trigger on Zapier Free forwarding to n8n.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Who owns the VPS, credentials, and workflows?</h3>
+            <p>You do. Everything is deployed inside your own Hetzner, DigitalOcean, or cloud account. Your credentials live encrypted in your PostgreSQL database, and you can export every workflow as JSON anytime.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens if a workflow fails or the server needs updates?</h3>
+            <p>You get automatic error alerts to Slack, Discord, or Email plus daily database backups. For updates, you receive a tested upgrade command in your handover doc, or you can add the optional Quiet Ops Retainer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        Built by <strong>Frans</strong> · Self-hosted n8n migration &amp; automation infrastructure.
+      </div>
+      <div class="footer-links">
+        <a id="githubLink" href="https://github.com/samesaja" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:frans@rztech.web.id" data-config-email="true" data-show-email="true">frans@rztech.web.id</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
