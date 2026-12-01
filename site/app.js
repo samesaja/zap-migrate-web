@@ -1,5 +1,5 @@
 (function (root) {
-  // Piecewise monthly pricing benchmarks calibrated to public 2025/2026 Zapier & Make plans.
+  // Discrete monthly plan tiers calibrated to published 2025/2026 Zapier & Make pricing.
   const ZAPIER_TIERS = [
     [0, 0],
     [100, 0],
@@ -28,17 +28,14 @@
     n8n_cloud: 24,
   };
 
-  function interpolateTierCost(units, tiers, overageRatePerUnit) {
+  function lookupTierCost(units, tiers, overageRatePerUnit) {
     if (!Number.isFinite(units) || units <= 0) {
       return 0;
     }
     for (let i = 1; i < tiers.length; i += 1) {
-      const [u0, c0] = tiers[i - 1];
       const [u1, c1] = tiers[i];
       if (units <= u1) {
-        if (u1 === u0) return c1;
-        const ratio = (units - u0) / (u1 - u0);
-        return c0 + ratio * (c1 - c0);
+        return c1;
       }
     }
     const [maxUnits, maxCost] = tiers[tiers.length - 1];
@@ -83,12 +80,12 @@
       // Zapier counts action steps; AI steps consume multiplier tasks (1x/3x/5x).
       const billableStepsPerRun = stepsPerRun + aiStepsPerRun * aiMultiplier;
       monthlyUnits = Math.round(runsPerMonth * billableStepsPerRun);
-      estimatedPlatformCost = interpolateTierCost(monthlyUnits, ZAPIER_TIERS, 0.0065);
+      estimatedPlatformCost = lookupTierCost(monthlyUnits, ZAPIER_TIERS, 0.0065);
     } else {
       // Make counts trigger + every module/action + AI modules per run.
       const billableModulesPerRun = runsPerMonth > 0 ? stepsPerRun + 1 + aiStepsPerRun : 0;
       monthlyUnits = Math.round(runsPerMonth * billableModulesPerRun);
-      estimatedPlatformCost = interpolateTierCost(monthlyUnits, MAKE_TIERS, 0.001);
+      estimatedPlatformCost = lookupTierCost(monthlyUnits, MAKE_TIERS, 0.001);
     }
 
     const currentMonthlyCost = round2(
@@ -137,7 +134,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { calculateRoi };
+    module.exports = { calculateRoi, lookupTierCost };
   }
 
   if (typeof document === "undefined") {

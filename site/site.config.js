@@ -1,6 +1,6 @@
 (function (root) {
   const SITE_CONFIG = {
-    // Replace placeholder contact details before deploying to Cloudflare Pages or GitHub Pages.
+    // Production contact and pricing configuration for migrate.rztech.web.id.
     engineerName: "Frans",
     brandLine: "Frans · Automation Infra",
     roleTitle: "Independent Systems & Automation Engineer",
