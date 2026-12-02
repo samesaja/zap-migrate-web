@@ -46,7 +46,7 @@
         </div>
         <h1>Cut your Zapier or Make bill by 70 to 90% with a zero-downtime migration to self-hosted n8n.</h1>
         <p class="hero-lead">
-          You keep 100% ownership of the VPS, database, and API keys. I provision the hardened stack, rebuild your workflows with parallel shadow verification, and hand over a clean production setup in days.
+          You keep 100% ownership of the VPS, database, and API keys. I provision the hardened stack, rebuild your workflows with dry-run payload replay (zero duplicate emails or CRM writes), and hand over a clean production setup in days.
         </p>
         <div class="hero-actions">
           <a href="#audit" class="btn btn-primary">Request Free 5-Min Zap Audit</a>
@@ -67,8 +67,8 @@
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
             <div>
-              <strong>Parallel-Run Validation</strong>
-              <span>Every migrated workflow is tested side by side before pausing your old Zaps.</span>
+              <strong>Dry-Run Shadow Verification</strong>
+              <span>Real payloads are replayed against test sinks before atomic per-workflow cutover.</span>
             </div>
           </div>
           <div class="trust-item">
@@ -251,7 +251,7 @@
         <p class="section-label">Delivery Process</p>
         <h2 class="section-title">How a zero-downtime migration works</h2>
         <p class="section-subtitle">
-          No blind rip-and-replace. Your existing workflows keep running until every migrated path is verified in parallel.
+          No blind rip-and-replace. Your existing Zaps stay untouched while each n8n workflow is verified against recorded payloads with outbound writes stubbed.
         </p>
 
         <div class="steps-grid">
@@ -267,13 +267,13 @@
           </div>
           <div class="step-card">
             <span class="step-num">03</span>
-            <h3>Parallel Shadow Run</h3>
-            <p>Rebuild each workflow in n8n and test with real webhook payloads alongside Zapier or Make so output parity is verified before switching traffic.</p>
+            <h3>Dry-Run Payload Replay</h3>
+            <p>Replay captured real webhook payloads into n8n with outbound write nodes (email, CRM, Slack) routed to a test sink so output parity is verified with zero duplicate actions.</p>
           </div>
           <div class="step-card">
             <span class="step-num">04</span>
             <h3>Cutover &amp; Handover</h3>
-            <p>Point production webhooks to n8n, pause old Zaps without deleting them as an instant safety rollback, and hand over runbooks plus failure alerts.</p>
+            <p>Switch one workflow at a time to n8n while immediately pausing that Zap, keeping old Zaps paused for 14 days as an instant rollback safety net, and hand over runbooks plus failure alerts.</p>
           </div>
         </div>
 
@@ -325,7 +325,7 @@
                 <li>Hardened n8n + Postgres + Caddy setup on your VPS</li>
                 <li>Daily database backup and healthcheck scripts</li>
                 <li>Migration of up to 5 workflows</li>
-                <li>Parallel verification before Zapier cutover</li>
+                <li>Dry-run payload verification before per-workflow cutover</li>
                 <li>14-day bug-fix warranty and handover doc</li>
               </ul>
             </div>
@@ -480,6 +480,14 @@
           <div class="faq-item">
             <h3>What happens if a workflow fails or the server needs updates?</h3>
             <p>You get automatic error alerts to Slack, Discord, or Email plus daily database backups. For updates, you receive a tested upgrade command in your handover doc, or you can add the optional Quiet Ops Retainer.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does shadow testing send duplicate emails or create duplicate CRM records?</h3>
+            <p>No. During verification, real trigger payloads are replayed into n8n while outbound write steps (emails, CRM creates, invoices) are pointed to a sandbox sink or disabled. Cutover happens one workflow at a time: the old Zap is paused at the exact moment traffic switches to n8n, with idempotency checks added where supported.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is self-hosting n8n allowed for commercial internal business use?</h3>
+            <p>Yes. Under n8n's Sustainable Use License, self-hosting the Community Edition on your own server for your company's internal workflows and integrations is permitted at $0 license cost.</p>
           </div>
         </div>
       </div>
